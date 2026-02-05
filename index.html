@@ -153,12 +153,31 @@ blockquote p:not(#kalimat, #teksnim){display:none;}
      <p id="teksgift">This is for you! 🫶</p>
      
      <div class="kumpulanstiker">
-         <img src="./assets/hearthappy (1).gif" id="fotostiker"/>
-         <img src="./assets/terlope2.gif" id="fotostiker1"/>
-     </div>
+      <img src="./assets/hearthappy (1).gif" id="fotostiker"/>
+      <img src="./assets/terlope2.gif" id="fotostiker1"/>
+
+      <!-- REQUIRED FOR SWEETALERT POPUPS -->
+      <img src="./assets/hearthappy (1).gif" id="fotostikerPopup" class="sembunyi">
+      <img src="./assets/terlope2.gif" id="fotostikerPopupCon" class="sembunyi">
+      <img src="./assets/pandacoklat.gif" id="fotostikerPopupCan" class="sembunyi">
+    </div>
+
      <div><blockquote id='bq'>
        <p id="teksnim">Wish You All The Best! 🥳</p>
-       <p id="kalimat"><b>Happy birthday</b>! 💖 Wishing you a long life and always stay sweet. The world can be tiring sometimes, but you must keep your spirit up! 🫶<br><br>If the world feels unfair, you can come to me. Maybe I can't fix everything, but I'll always try to make you feel<br>better 💫<br><br>Once again,<br><span class="ft">Happy Birthday! 🫰💐</span></p>
+       <br id="kalimat"><b>Happy Birthday! 🎂✨</b><br><br>
+
+Congrats on leveling up 🎮✨  
+You’re officially older, cooler, and still slightly dramatic — just the right balance 😌💅
+
+Thank you for being my built-in bestie, occasional headache, and full-time source of chaos <br><br>🤍  
+Life is definitely louder, funnier, and brighter with you around.
+
+May your days be filled with good vibes, late-night laughs, and moments that feel like magic ✨🌙 
+And yes, you’re still younger than me… don’t forget that 😏<br><br>
+
+Stay weird, stay cute, stay YOU 🌸  <br>
+<span class="ft">Happy Birthday, lil star ✨🎉</span>
+</p>
      </blockquote></div>
      
    </div>
@@ -189,6 +208,8 @@ const totalSlide = box.children.length;
 console.log('Skrip dibuat oleh feeldream.id 😋');
 console.log('Total Slide: ', totalSlide);
 totalPesan = totalSlide;
+let popupActive = false;
+let giftFinished = false;   // prevents recursive popup
 
   var sudahklik = true;loveIn.innerHTML = "<label class='lovein'><svg class='line' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='translate(2.550170, 3.550158)'><path d='M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z'></path><path d='M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842'></path></g></svg></label>";
   document.getElementById("loveIn").onclick = async function() {
@@ -204,25 +225,27 @@ totalPesan = totalSlide;
     }
   
   async function initengahan(){
-    ftAwal.style="display:none";loveIn.style="display:none";ket.style="display:none";
+
+    ftAwal.style="display:none";
+    loveIn.style="display:none";
+    ket.style="display:none";
     Content.style = "opacity:1;margin-top:9vh";
-    
-    var { value: nama } = await swals.fire({
-           title: 'Enter Your Name 🫣🩷', input: 'text',
-       });
-       if(nama && nama.length < 11){
-         window.nama = nama;
-         namaKamu.innerText = nama;
-         namaKamu.style="color:pink";
-         setTimeout(inipesan,200);audio.play();
-         } else {
-           await swals.fire('Oops!', 'Name cannot be empty or more than 10 characters!');
-           inipesan();
-    }
-  }
+
+    // HARDCODED NAME HERE
+    const nama = "Saumya";   // <-- change to any name you want
+
+    window.nama = nama;
+    namaKamu.innerText = nama;
+    namaKamu.style="color:pink";
+
+    setTimeout(inipesan,200);
+    audio.play();
+}
+
   
 aktigeser=0;thisgeser=1;
 document.addEventListener('click', function() {
+  if(popupActive) return;
   if(aktigeser==1){
     if(thisgeser==totalPesan){aksiakhir()}
     document.getElementById('pergeseran').scrollLeft += 300;
@@ -230,11 +253,15 @@ document.addEventListener('click', function() {
     keterangan.style="";
     if(thisgeser>totalPesan){document.getElementById('dots-container').style="";} else {moveToNextDot()}
   }
-  if(thisgeser==100){setTimeout(aksibalas,150);}
+  if(thisgeser > totalPesan){
+    setTimeout(aksibalas, 300);
+  }
 });
 
-  async function inipesan(){nama = "Kamu";window.nama = nama;mulainama();}  
-  
+  async function inipesan(){
+    mulainama();
+  }
+
   async function mulainama() {
     setTimeout(pgmuncul,200);
   }
@@ -249,11 +276,13 @@ document.addEventListener('click', function() {
   }
   
   function aksiakhir(){
-         pergeseran.style="position:relative;";
-         poinjwb=1;
-         bodyblur.style="opacity:.2";
-         setTimeout(function(){document.getElementById("gift").classList.add("animate");document.getElementById("teksgift").classList.add("textanimate");setTimeout(bqmuncul,2000);},600);
-  }
+    pergeseran.style="position:relative;";
+    poinjwb=1;
+    bodyblur.style="opacity:.2";
+
+    // DIRECTLY trigger popup instead of gift animation
+    setTimeout(aksibalas, 600);
+}
   
   function kalimatakhir(){
       new TypeIt("#kalimat", {
@@ -296,26 +325,43 @@ document.addEventListener('click', function() {
   tompositif = "Yes";
   tomnegatif = "No";
   async function aksibalas(){
-    var { isConfirmed: prtanya } = await swals.fire({
-      title: 'Do you want a gift? 🤭❤️',
-      imageUrl: '' + fotostikerPopup.src, showCancelButton: true, confirmButtonText: '' + tompositif, cancelButtonText: '' + tomnegatif, cancelButtonColor: '#FF0000',});
-    if(prtanya){
-       await swals.fire({
-         title: 'Just kidding! 🤣', 
-         html: 'No gift for you 😜❤️', 
-         imageUrl: '' + fotostikerPopupCon.src,
-       });
-       poinjwb=1;
+
+    if(giftFinished) return;   // STOP recursion
+    giftFinished = true;
+
+    popupActive = true;
+
+    const result = await swals.fire({
+        title: 'Do you want a gift? 🤭❤️',
+        imageUrl: '' + fotostikerPopup.src,
+        showCancelButton: true,
+        confirmButtonText: tompositif,
+        cancelButtonText: tomnegatif,
+        cancelButtonColor: '#FF0000'
+    });
+
+    if(result.isConfirmed){
+        await swals.fire({
+            title: 'Just kidding! 🤣',
+            html: 'No gift for you 😜❤️',
+            imageUrl: '' + fotostikerPopupCon.src
+        });
+        poinjwb = 1;
     } else {
-         await swals.fire({
-         title: 'Aww!', 
-         html: "Alright if you don't want it 😜❤️", 
-         imageUrl: '' + fotostikerPopupCan.src,
-       });
-       poinjwb=2;
+        await swals.fire({
+            title: 'Aww!',
+            html: "Alright if you don't want it 😜❤️",
+            imageUrl: '' + fotostikerPopupCan.src
+        });
+        poinjwb = 2;
     }
-    bqmuncul();
-    }
+
+    Swal.close();      // close overlay
+    popupActive = false;
+    aktigeser = 0;     // disable slide click now
+
+    bqmuncul();        // continue birthday message
+}
     
     const pergeseran = document.getElementById('pergeseran');
     const dotsContainer = document.getElementById('dots-container');
